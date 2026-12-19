@@ -1,11 +1,11 @@
 ---
 name: medium-write
-description: Write a Medium article in Anuj's voice — measured engineer register, opinionated but evidence-first, 1500-3000 words, ## H2 sections, inline citations. Outputs both Markdown and paste-ready semantic HTML (Medium does not parse Markdown).
+description: Write a Medium article using the shared author profile — measured engineer register, opinionated but evidence-first, 1500-3000 words, ## H2 sections, inline citations. Outputs both Markdown and paste-ready semantic HTML (Medium does not parse Markdown).
 ---
 
 # medium-write
 
-Drafting a Medium article for Anuj Sadani. Medium is a **measured engineer** register — opinionated, but the sharpest edges from the LinkedIn/Substack version get softened into argument and evidence.
+Draft a Medium article in the author’s voice. Medium is a **measured engineer** register — opinionated, but the sharpest edges from the LinkedIn/Substack version get softened into argument and evidence.
 
 ## Step 1 — Load context (mandatory)
 
@@ -29,7 +29,7 @@ Then apply the **medium** row from `shared/platform-styles.md`: technical depth 
 
 1. **Title** — headline aggressiveness 5 per `shared/platform-styles.md`: a curiosity-gap or strong-stakes title is encouraged on Medium (discovery feed). It must be honest — the body delivers on the promise, and the no-engagement-bait rule still applies (no fake CTAs, no hollow teasing). Sub-clauses welcome ("Contextual Retrieval, Honestly: A Default, Not a Strategy").
 2. **Dek** — 1-2 sentence subtitle directly under the title (Medium's subtitle field).
-3. **Opening** — a hook line that follows the cadence of Anuj's openings (see `voice-samples.md`), then a paragraph that names the question the article answers.
+3. **Opening** — a hook line that follows the cadence of the author's openings (see `voice-samples.md`), then a paragraph that names the question the article answers.
 4. **5-8 `## H2` sections.** Each section: a tight argument + at least one piece of evidence (number, citation, code snippet, or named system behavior).
 5. **At least one code/config block** if the topic is technical.
 6. **Comparison content without an HTML table.** Medium has no table element — a pasted `<table>` collapses into continuous text. If there's a dichotomy or trade-off matrix, render it as either (a) a fenced code block containing an aligned monospace/ASCII table (Medium keeps code blocks and their alignment), or (b) a labeled list (bold key + value per line). Never an HTML/Markdown table for the Medium output.

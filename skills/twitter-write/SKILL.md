@@ -1,11 +1,11 @@
 ---
 name: twitter-write
-description: Write a Twitter/X post in Anuj's voice. Five modes — quote (aphoristic single line), opinion (sharp contrarian take), share (working-on/reading note with optional link), wow (surprising number plus implication), thread (3-7 tweet structured argument). Asks mode before drafting.
+description: Write a Twitter/X post using the shared author profile. Five modes — quote (aphoristic single line), opinion (sharp contrarian take), share (working-on/reading note with optional link), wow (surprising number plus implication), thread (3-7 tweet structured argument).
 ---
 
 # twitter-write
 
-Drafting a Twitter / X post for Anuj Sadani. Twitter is the sharpest, most compressed of all formats — every character earns its place. **The sharpest contrarian-edge register**, even more compressed than LinkedIn.
+Draft a Twitter / X post in the author’s voice. Twitter is the sharpest, most compressed of all formats — every character earns its place. **The sharpest contrarian-edge register**, even more compressed than LinkedIn.
 
 ## Step 1 — Load context (mandatory)
 
@@ -19,11 +19,9 @@ Read these files:
 
 ## Step 2 — Ask mode
 
-Ask the user ONCE:
+Use the mode specified in the request. Default to **opinion** when the request leaves it open. If the intended mode is ambiguous and affects the assignment, ask once:
 
 > "Mode? **quote** (single ≤280-char aphoristic line) / **opinion** (sharp contrarian take, single tweet or short thread) / **share** (working-on or reading note, optional link) / **wow** (surprising number plus implication) / **thread** (3-7 tweet structured argument)"
-
-Wait for the answer. Default to **opinion** if no response.
 
 ## Step 3 — Classify topic mode + apply platform style profile
 

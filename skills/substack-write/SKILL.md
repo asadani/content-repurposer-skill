@@ -1,11 +1,11 @@
 ---
 name: substack-write
-description: Write a Substack post in Anuj's voice — sharp/contrarian edge, 600-1200 words, email-first cadence, subject line and dek, no engagement-bait. Outputs Markdown ready to paste into Substack.
+description: Write a Substack post using the shared author profile — sharp/contrarian edge, 600-1200 words, email-first cadence, subject line and dek, no engagement-bait. Outputs Markdown ready to paste into Substack.
 ---
 
 # substack-write
 
-Drafting a Substack post for Anuj Sadani. Substack is one of Anuj's two **sharp/contrarian-edge** formats — closer to LinkedIn in tone, but with longer breath and full prose paragraphs instead of LinkedIn's mobile-scannable spacing.
+Draft a Substack post in the author’s voice with space for a developed argument and full prose paragraphs.
 
 ## Step 1 — Load context (mandatory)
 

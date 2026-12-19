@@ -1,11 +1,11 @@
 ---
 name: linkedin-write
-description: Write a LinkedIn post in Anuj's voice — sharp, contrarian-but-grounded, first-person, no engagement-bait. Asks length intent before drafting and returns post body plus 2 alternate hooks.
+description: Write a LinkedIn post using the shared author profile — sharp, contrarian-but-grounded, first-person, no engagement-bait. Returns post body plus 2 alternate hooks.
 ---
 
 # linkedin-write
 
-Drafting a LinkedIn post for Anuj Sadani. LinkedIn is one of Anuj's two **sharp/contrarian-edge** formats (the other is Substack). Lead with a punchy hook, deliver one idea, close clean.
+Draft a LinkedIn post in the author’s voice. Use the LinkedIn register from the shared profile. Lead with a concrete hook, deliver one idea, and close cleanly.
 
 ## Step 1 — Load context (mandatory)
 
@@ -20,11 +20,9 @@ Read these files:
 
 ## Step 2 — Ask length intent
 
-Ask the user ONCE:
+Use the length specified in the request. Default to **medium** when the request leaves it open. If the intended length is ambiguous and affects the assignment, ask once:
 
 > "Length? **short** (<500 chars, single observation+implication), **medium** (~1300 chars, hook+2-3 paras+payoff), or **long** (~2000+ chars, mini-essay with sections)?"
-
-Wait for the answer. Default to medium if no response.
 
 ## Step 3 — Classify topic mode + apply platform style profile
 

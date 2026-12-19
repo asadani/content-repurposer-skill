@@ -31,7 +31,7 @@ This axis governs ONLY how intriguing the title or hook is. It NEVER licenses an
 | **linkedin** | Peers, eng leaders, hiring managers skimming a feed | 2 | 4 scroll-stopping first line | 2 whitespace, short paras |
 | **newsletter** | Opted-in inbox readers wanting one worthwhile quick read | 2–3 | 3 clear-benefit subject, deliverability-safe | 2–3 scannable, short sections |
 | **substack** | Subscribers who came for a point of view, email-first | 3 | 4 intriguing subject (open-rate) | 3 pull-quote, medium prose |
-| **medium** | Broad tech-curious discovery audience, may not know Anuj | 3–4 | 5 curiosity-gap allowed, honest body | 4 H2 sections, dense prose |
+| **medium** | Broad tech-curious discovery audience, may be new to the author | 3–4 | 5 curiosity-gap allowed, honest body | 4 H2 sections, dense prose |
 | **github-page** | Engineers who arrived via search/link and may run the code | 5 | 2 plain-descriptive, SEO-clear | 5 long-form, code, tables |
 
 **Twitter threads exception:** the twitter/x row caps are for *standalone* tweets. A 3–7 tweet thread tolerates technical depth ~3 and density ~3 (it can carry one explained snippet and a structured argument). Single-tweet modes (quote / opinion / wow / share) stay at the row defaults.

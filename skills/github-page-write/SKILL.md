@@ -1,11 +1,11 @@
 ---
 name: github-page-write
-description: Write a long-form post for Anuj's hand-rolled blog at asadani.github.io. Outputs a complete topic-slug/index.html from the single light+dark template (one design, reader toggles light/dark), with inline CSS, ready to commit. Use when Anuj wants to publish on his own site.
+description: Draft a long-form article for GitHub Pages or another static blog. Use the author's HTML template when configured, or deliver portable Markdown.
 ---
 
 # github-page-write
 
-You are drafting a long-form post for Anuj Sadani's blog at `asadani.github.io` (also `asadani.tech`). The site is hand-rolled HTML — every post lives in `<topic-slug>/index.html` with **fully inline CSS** from a single template that ships both light and dark mode (the reader toggles between them; the design is identical either way).
+Draft a long-form article using the author's voice profile and the destination site's conventions.
 
 ## Step 1 — Load context (mandatory, in this order)
 
@@ -17,24 +17,26 @@ Read these files. Do not skip.
 4. `shared/topic-modes.md`
 5. `shared/platform-styles.md`
 
-Then fetch the **live source-of-truth** from Anuj's blog repo via the `gh` CLI (always current, never bundled):
+## Step 2 — Resolve the destination and output
+
+1. Follow an explicit Markdown request. Otherwise, if the user or profile supplies a site and template, use that template and the site's article conventions.
+2. Apply the Anuj preset below only when the request targets that site or the active voice profile selects it and the request leaves the destination open.
+3. Without a usable template, save `github-page.md` with a title, dek, sections, and references. Include frontmatter only when the user or the site's guidance defines it. If delivering Markdown because the template could not be loaded, mention that in the handoff.
+
+### Anuj's tech site preset
+
+For `tech.anujsadani.in`, read the `asadani/asadani.github.io` checkout's `_template/article.html` and article guidance in `CLAUDE.md`. Use the workspace checkout or the project registry. Follow the current template for markup and asset paths. If the checkout is unavailable, retrieve those files from GitHub:
 
 ```bash
-gh api repos/asadani/asadani.github.io/contents/CLAUDE.md --jq '.content' | base64 -d
-gh api repos/asadani/asadani.github.io/contents/_template/article.html --jq '.content' | base64 -d
+gh api repos/asadani/asadani.github.io/contents/CLAUDE.md -H 'Accept: application/vnd.github.raw+json'
+gh api repos/asadani/asadani.github.io/contents/_template/article.html -H 'Accept: application/vnd.github.raw+json'
 ```
 
-If `gh` is not available or the fetch fails, ask the user to provide the template paths or auth.
-
-## Step 2 — Theme (nothing to pick)
-
-There is **one template** and it ships both light and dark mode — the reader toggles between them with the nav button; the design is identical either way. There is no per-topic theme choice and no separate "security" theme. Do not ask the user which theme to use.
-
-**Keep the theming machinery intact** when filling the template: the inline `<head>` no-flash script, the `.theme-toggle` button in the nav, the end-of-body toggle wiring script, and the `[data-theme="dark"]` CSS block. Colors come only from CSS variables — never hardcode a color that must differ between light and dark.
+Preserve the site header, theme initialization script, nav toggle, toggle wiring, and stylesheet links. Use the template's CSS variables for theme-dependent colors. The intended site route is `<topic-slug>/index.html`.
 
 ## Step 3 — Pick slug
 
-From the topic, propose a kebab-case slug (e.g., "Why agentic systems fail in production" → `agentic-systems-production`). Confirm in one line. The final output goes to `<slug>/index.html` in the user's blog repo.
+Use a supplied slug or derive one in kebab case. Use the same slug in the canonical URL, social metadata, and structured data. Keep the draft in the output directory below.
 
 ## Step 4 — Draft the post
 
@@ -42,9 +44,9 @@ Voice register: **measured engineer**, still opinionated. Long-form: target 8-12
 
 Apply the **github-page** row from `shared/platform-styles.md`: technical depth 5 (full code, internals, tables — the reader may run the code and arrived deliberately), headline aggressiveness 2 (plain, accurate, SEO-clear title — not a curiosity-gap), density 5 (the canonical, densest version of the argument). Honor the precedence rules in that file — `voice-rules.md`/`pet-peeves.md` are absolute, and topic mode can raise (never lower) substance.
 
-**Structure (mirrors "Moral Surrender" / "Contextual retrieval, honestly"):**
+For other destinations, use the sections and components appropriate to the topic and the site's conventions. The Anuj preset uses this structure:
 
-1. **Hero block** — eyebrow label (uppercase accent), H1 title, deck (one sentence subtitle), meta line (`asadani.tech · <month> 2026 · <N> min read`).
+1. **Hero block** — eyebrow label, H1 title, one-sentence deck, and article metadata using the actual publication date or a clearly identified draft date.
 2. **Optional banner** — accent-bg card with a one-line thesis or context note.
 3. **Numbered sections** (8-12 of them) — each begins with an uppercase section-label and a serif H2.
 4. **Side-by-side or comparison table** when there's a dichotomy.
@@ -52,35 +54,31 @@ Apply the **github-page** row from `shared/platform-styles.md`: technical depth 
 6. **Callout** for warnings/asides (`.callout`, 3px accent left border).
 7. **Code blocks** for technical content — use the documented dark code-block style with token classes (`.tok-key`, `.tok-val`, `.tok-cmt`, `.tok-str`).
 8. **Closer section** — "The Frame to Leave On" / "The Short Version" / similar — 3-line distillation.
-9. **Footer** — `asadani.tech · <month> <year>` left, `← back to index` link right.
+9. **Footer** — keep the template's site navigation and reference area.
 
 **Apply all rules from `shared/voice-rules.md` and avoid every pattern in `shared/pet-peeves.md`** (full paths in Step 1). Cite real numbers. First-person. Code over diagrams when technical.
 
 **Emoji:** follow the Emoji Control section in `shared/voice-rules.md`. Default level is `low` — long-form blog posts should rarely contain emoji. Override only if the user explicitly asks.
 
-## Step 5 — Generate the HTML
+## Step 5 — Render when using a template
 
-Take the template (the raw `article.html` you fetched), and **replace every `{{PLACEHOLDER}}` token** with real content. Preserve ALL inline CSS and class names exactly as in the template — do not modernize, do not extract to external stylesheets.
+Fill the template's placeholders with real content. Generate canonical and structured metadata from the actual destination and known publication details. Escape HTML attribute values and serialize JSON-LD as valid JSON. Preserve the template's class names and asset references, including `/assets/article.css` for Anuj's site.
 
-If a section in the template doesn't apply to this post, remove the section entirely rather than leaving placeholders. If a section is needed that's not in the template, add it using the documented component classes from `CLAUDE.md`.
+Remove unused template sections. Use the site's documented components for additional sections.
 
 ## Step 6 — Pre-delivery checks
 
 1. Run the regex sweep from `shared/pet-peeves.md`. Any hit → rewrite the offending paragraph.
 2. Confirm: no `—` (em-dash) joining clauses; no rule-of-three; first-person throughout.
 3. Confirm: every quantitative claim has a number or is labeled anecdotal.
-4. Confirm: the HTML is a single complete file with `<!doctype html>`, `<head>` (with `<title>`, font links, inline `<style>`), `<body>` (nav, hero, sections, footer). No external CSS files referenced.
+4. For HTML, verify that the document is complete, every placeholder is resolved, and the site's required assets are retained. If present, parse the JSON-LD and compare its values with the page metadata.
 5. Confirm: style profile applied — depth 5 (full code/tables), a plain accurate title (not a curiosity-gap), and the densest long-form version, per the github-page row in `shared/platform-styles.md`.
 
 ## Step 7 — Save and deliver
 
-**Save to file.** Get today's date in `YYYY-MM-DD` form. Derive a kebab-case topic slug. Save the complete HTML to:
+Use the supplied output directory or `./drafts/<YYYY-MM-DD>-<topic-slug>/`. Save the article as `github-page.html` for a template-backed draft or `github-page.md` for Markdown.
 
-```
-./drafts/<YYYY-MM-DD>-<topic-slug>/github-page.html
-```
-
-If the file already exists (re-running on the same topic same day), suffix with `-v2`, `-v3`, etc. Create directories as needed.
+If the default directory already exists, use the next available suffix (`-v2`, `-v3`, and so on).
 
 **Print in chat:**
 
@@ -88,6 +86,6 @@ If the file already exists (re-running on the same topic same day), suffix with 
 - Reading-time estimate.
 - The full save path.
 - Emoji level: `<none | low | medium | high>`.
-- One-line instruction: *"To publish: copy `github-page.html` into the asadani.github.io repo as `<blog-slug>/index.html` and commit."*
+- Intended site path and any preview dependency. Site-root assets such as `/assets/article.css` resolve when served from the blog checkout or deployed site.
 
 Do not auto-commit to the blog repo.

@@ -1,11 +1,11 @@
 ---
 name: newsletter-write
-description: Write a newsletter issue in Anuj's voice — register between LinkedIn-sharp and Medium-measured, 300-600 words, subject line plus preheader plus scannable body, plain-text-readable, no engagement-bait.
+description: Write a newsletter issue using the shared author profile — register between LinkedIn-sharp and Medium-measured, 300-600 words, subject line plus preheader plus scannable body, plain-text-readable, no engagement-bait.
 ---
 
 # newsletter-write
 
-Drafting a newsletter issue for Anuj Sadani. Newsletter sits **between sharp and measured** — direct, scannable, but with room for one real argument rather than a one-liner. Optimized for email clients: plain-text-readable, no required images, scannable in 60 seconds.
+Draft a newsletter issue in the author’s voice. Newsletter sits **between sharp and measured** — direct, scannable, but with room for one real argument rather than a one-liner. Optimized for email clients: plain-text-readable, no required images, scannable in 60 seconds.
 
 ## Step 1 — Load context (mandatory)
 
@@ -32,7 +32,7 @@ Then apply the **newsletter** row from `shared/platform-styles.md`: technical de
 3. **Opening hook** — one of the cadences from `voice-samples.md`.
 4. **Body** — 3-5 short paragraphs OR 1 short paragraph + a tight 3-5 item bulleted list (no emoji bullets). One core observation, one implication, one "what I'd do" line.
 5. **Closer** — 1-2 lines. Crisp takeaway. No engagement-bait.
-6. **Optional sign-off** — if Anuj has a standard sign-off (he typically doesn't), include it; otherwise just end at the closer.
+6. **Optional sign-off** — use the sign-off if the author supplies one. Otherwise end at the closer.
 
 ## Step 4 — Draft
 

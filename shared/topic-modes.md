@@ -12,7 +12,6 @@ When a topic comes in, classify it first. The topic mode overrides the format di
 **Structural defaults:**
 - Timeline / chain-of-custody sections work well.
 - "What an attacker can do" / "What you should check tonight" framing.
-- For GitHub Pages → use **dark-cyberpunk theme**.
 
 **Example posts:** `litellm-supply-chain-attack`, `mcp-supply-chain-rce`.
 
@@ -36,7 +35,6 @@ When a topic comes in, classify it first. The topic mode overrides the format di
 **Structural defaults:**
 - Frameworks and decision trees acceptable here (sparingly).
 - "Personal Heuristics" / "Structural Moves" sections.
-- For GitHub Pages → warm-light theme.
 
 **Example posts:** `data-product-manifesto`, `moral-surrender`.
 

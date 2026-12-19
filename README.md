@@ -11,7 +11,7 @@
 ![GitHub%20Pages](https://img.shields.io/badge/GitHub%20Pages-181717?style=for-the-badge&logo=github&logoColor=white)
 ![Newsletter](https://img.shields.io/badge/Newsletter-2C2D72?style=for-the-badge&logo=minutemailer&logoColor=white)
 
-A Claude Code plugin for drafting technical writing across six formats from a single topic — **in your voice**, not generic LLM marketing voice. Plus an orchestrator that produces all formats in one pass.
+A set of Codex and Claude Code skills for drafting technical writing across six formats from a single topic — **in your voice**, not generic LLM marketing voice. Plus an orchestrator that produces all formats in one pass.
 
 Given a topic, one skill drafts for one format. Pick the format you want; the skill loads a shared voice profile, classifies the topic, and writes. Or invoke `repurpose-all` to get every format at once. The default voice profile in this repo is calibrated to Anuj Sadani ([asadani.github.io](https://asadani.github.io/)) — a Principal SDE writing about AI engineering, security, and engineering leadership. The interesting part isn't his voice; it's the **mechanism** for capturing yours. See [Make This Yours](#make-this-yours).
 
@@ -21,12 +21,12 @@ Six format skills, one orchestrator, one shared voice profile, no marketing fluf
 
 | Skill                 | Format                                                  | Length        | Register                       |
 |-----------------------|---------------------------------------------------------|---------------|--------------------------------|
-| `linkedin-write`      | LinkedIn post (asks length intent per run)              | 500-2400 ch   | Sharp / contrarian             |
-| `twitter-write`       | Tweet or thread on X (asks mode: quote/opinion/share/wow/thread) | ≤280 ch or 3-7 tweets | Sharpest / most compressed     |
+| `linkedin-write`      | LinkedIn post (defaults to medium)              | 500-2400 ch   | Sharp / contrarian             |
+| `twitter-write`       | Post or thread on X (defaults to opinion) | ≤280 ch or 3-7 tweets | Sharpest / most compressed     |
 | `substack-write`      | Substack post                                           | 600-1200 w    | Sharp / contrarian             |
 | `newsletter-write`    | Newsletter issue (subject + preheader + body)           | 300-600 w     | Between sharp and measured     |
 | `medium-write`        | Medium article                                          | 1500-3000 w   | Measured engineer              |
-| `github-page-write`   | Hand-rolled HTML post for a static blog (two themes)    | 1800-2800 w   | Measured engineer, long-form   |
+| `github-page-write`   | HTML article with a reader-controlled light/dark toggle    | 1800-2800 w   | Measured engineer, long-form   |
 | `repurpose-all`       | **Orchestrator** — one topic, drafts across every format you select, in one pass | varies | Adapts per format              |
 
 ## Why this differs from other writing skills
@@ -56,23 +56,15 @@ Clone wherever you keep your tools:
 ```bash
 git clone https://github.com/asadani/content-repurposer-skill.git
 cd content-repurposer-skill
-./install.sh
+./install.sh --codex    # ~/.agents/skills/
+./install.sh --claude   # ~/.claude/skills/ (also the default)
 ```
 
-The script symlinks the seven skills into `~/.claude/skills/`. Pass a path as the first argument to override: `./install.sh /custom/skills/dir`. **Restart your Claude Code session** to pick them up.
-
-If you prefer manual install:
-
-```bash
-mkdir -p ~/.claude/skills
-for s in linkedin-write twitter-write newsletter-write github-page-write medium-write substack-write repurpose-all; do
-  ln -sfn "$(pwd)/skills/$s" ~/.claude/skills/$s
-done
-```
+The installer links the seven skills to this checkout so both agents can share one copy. Run either command or both. Pass a path to use a custom target, such as `./install.sh /custom/skills/dir`. Start a fresh session if the skills do not appear.
 
 ## Use
 
-After restarting your session, invoke any skill by name.
+In Codex, open `/skills` or type `$` and search for `repurpose-all`. Codex may display it as `content-repurposer:repurpose-all`. In Claude Code, use `/repurpose-all` for the linked skill or `/content-repurposer:repurpose-all` for the plugin skill.
 
 **Single-format invocations:**
 
@@ -86,7 +78,7 @@ Use github-page-write for a write-up on the recent litellm supply chain attack.
 medium-write — topic: contextual retrieval is a chunk-level upgrade, not a retrieval strategy.
 ```
 
-Each single-format skill asks any clarifying questions (length, mode, theme) before drafting.
+Specify a length or mode when it matters. LinkedIn defaults to medium and X defaults to opinion.
 
 **Repurpose across formats in one pass:**
 
@@ -94,13 +86,13 @@ Each single-format skill asks any clarifying questions (length, mode, theme) bef
 Use repurpose-all on this topic: why most teams ship agentic systems that pass evals but fail in production.
 ```
 
-The orchestrator asks once which formats you want (default: all six), then drafts every selected format in one response — using sensible defaults so you aren't interrupted with per-format questions. For `github-page-write` it produces a Markdown skeleton; run `github-page-write` separately on the same topic when you want the styled HTML file.
+Name the formats you want in the request, or invoke the skill without a selection to draft all six. Medium includes both Markdown and paste-ready HTML. GitHub Pages gets a Markdown skeleton. Use `github-page-write` for styled HTML.
 
 **Nothing is auto-posted or auto-committed in any workflow.**
 
 ### Where drafts are saved
 
-Every skill writes its output to a per-topic directory under `./drafts/` (in addition to printing in the chat). Path convention:
+By default, skills save the selected drafts in a per-topic directory under `./drafts/` in your current workspace. Path convention:
 
 ```
 ./drafts/<YYYY-MM-DD>-<topic-slug>/
@@ -108,16 +100,18 @@ Every skill writes its output to a per-topic directory under `./drafts/` (in add
   twitter.md
   newsletter.md
   medium.md
+  medium.html
   substack.md
-  github-page.html                   # only when github-page-write runs
+  github-page.html or github-page.md # when github-page-write runs
   github-page-skeleton.md            # only when repurpose-all runs
 ```
 
 Re-running the same topic on the same day suffixes with `-v2`, `-v3` so older drafts are preserved. `drafts/` is in `.gitignore` — it never gets committed to the plugin repo.
 
 **Push-readiness:**
-- LinkedIn, Twitter, Newsletter, Medium, Substack → copy from the `.md` file into the platform's compose window.
-- GitHub Pages → copy `github-page.html` as `<your-blog-slug>/index.html` into your blog repo and commit. The HTML is self-contained (inline CSS, no external assets).
+- LinkedIn, X, newsletter, and Substack → copy from the corresponding Markdown file.
+- Medium → open `medium.html` in a browser and copy the rendered article into the editor.
+- GitHub Pages → copy `github-page.html` as `<your-blog-slug>/index.html` into your blog repo and commit. Serve the blog checkout to preview template assets such as `/assets/article.css`.
 
 ### Emoji control
 
@@ -133,19 +127,11 @@ Levels: `none` (zero, ever), `low` (one if genuinely useful), `medium` (1-2 per 
 
 ## Example
 
-Here is what `linkedin-write` produces on a representative topic, using the default voice profile shipped in `shared/`.
+This illustrative `linkedin-write` draft uses the default medium length. The scenario and figures are fictional.
 
 **You:**
 
 > Use linkedin-write to draft a post about why agentic systems pass evals but fail in production.
-
-**Skill (asks once):**
-
-> Length? **short** (<500 chars, single observation+implication), **medium** (~1300 chars, hook+2-3 paras+payoff), or **long** (~2000+ chars, mini-essay)?
-
-**You:**
-
-> medium
 
 **Skill returns:**
 
@@ -197,7 +183,7 @@ A few things this demonstrates about how the skill behaves:
 - **No engagement-bait closer.** Ends with a callback to the opening dichotomy, not "What do you think?"
 - **No em-dash sentence joiners, no rule-of-three triplets, no marketing words.** The regex sweep in `shared/pet-peeves.md` runs against every draft before delivery.
 
-For a sense of what `github-page-write` produces, look at any post on [asadani.github.io](https://asadani.github.io/) — for example, [Moral Surrender](https://asadani.github.io/moral-surrender/) (warm-light theme, leadership topic) or [litellm supply chain attack](https://asadani.github.io/litellm-supply-chain-attack/) (dark-cyberpunk theme, security topic).
+Browse the [tech site](https://tech.anujsadani.in/) for examples of the bundled author profile and its site template.
 
 ## How it works
 
@@ -205,9 +191,9 @@ For a sense of what `github-page-write` produces, look at any post on [asadani.g
 flowchart LR
     T([Topic]) --> S{Pick skill}
     S -->|one format| Single[linkedin-write<br/>twitter-write<br/>newsletter-write<br/>medium-write<br/>substack-write<br/>github-page-write]
-    S -->|all formats| Orch[repurpose-all]
+    S -->|multiple formats| Orch[repurpose-all]
 
-    Voice[("shared/<br/><b>voice-rules</b><br/><b>voice-samples</b><br/><b>pet-peeves</b><br/><b>topic-modes</b>")]
+    Voice[("shared/<br/><b>voice-rules</b><br/><b>voice-samples</b><br/><b>pet-peeves</b><br/><b>topic-modes</b><br/><b>platform-styles</b>")]
 
     Single <--> Voice
     Orch <--> Voice
@@ -216,7 +202,7 @@ flowchart LR
     Orch --> Draft
 
     Draft --> Chat[Chat output<br/>post + alt hooks + meta]
-    Draft --> Files[("drafts/<br/>YYYY-MM-DD-slug/<br/>linkedin.md · twitter.md<br/>newsletter.md · medium.md<br/>substack.md · github-page.html")]
+    Draft --> Files[("drafts/<br/>YYYY-MM-DD-slug/<br/>linkedin.md · twitter.md<br/>newsletter.md · medium.md · medium.html<br/>substack.md · GitHub page draft")]
 
     Files -. manual copy .-> Platforms([LinkedIn · X · Substack<br/>Medium · Newsletter · Blog])
 
@@ -244,56 +230,25 @@ The `shared/` directory is symlinked into each skill folder (`skills/<name>/shar
 
 ## Make This Yours
 
-This is the part worth reading. The mechanism here is generic; the voice profile in `shared/` is just one example. To use this plugin in your own voice:
+This repository includes Anuj's profile as a worked example. Personalize a fork or a separate clone so its profile can evolve alongside your writing.
 
-### Step 1 — Replace `shared/voice-rules.md`
+| Edit | What goes there |
+|---|---|
+| [`shared/voice-rules.md`](shared/voice-rules.md) | Your audience, tone, editorial rules, and optional blog destination. Start with the [blank profile](examples/voice-rules.md). |
+| [`shared/voice-samples.md`](shared/voice-samples.md) | A few openings and closings you wrote. Use excerpts that show your cadence. |
+| [`shared/pet-peeves.md`](shared/pet-peeves.md) | The phrases and patterns you avoid. Update the regex checks to reflect those preferences. |
+| [`shared/topic-modes.md`](shared/topic-modes.md) | How your tone or structure changes by subject. Edit any references to those mode names in the format guides when renaming them. |
+| [`shared/platform-styles.md`](shared/platform-styles.md) | How much background, technical detail, and structure your audience expects on each platform. Keep the platform keys and scales. |
 
-This is the single most important file. Replace its content with your own:
+For a static blog, specify the site and its HTML template or local article guidelines in your profile or request. The standalone blog skill saves Markdown when a template is unavailable.
 
-- Your identity (role, years of experience, what you're known for).
-- Your default register (do you write contrarian-sharp, measured, story-driven, dry-technical?).
-- Per-format tone dial (some formats sharper than others?).
-- Topic-to-mode adjustments (a security write-up vs a leadership essay should sound different — define how).
-- Closer style preferences.
-- Words and phrases YOU use (look at your last 10 posts — what recurs?).
+Keep the skill folder names, matching `name` fields, shared links, and relative paths between skills together. The clone-and-link installer preserves those paths, which `repurpose-all` uses to load individual format guides. Keep drafting and publishing separate so authors can review their work before posting.
 
-### Step 2 — Populate `shared/voice-samples.md` with your real writing
+Install from your fork or clone and try a source you already know:
 
-Paste **4-6 verbatim openings** from your own published posts. Maybe 2-3 closings as well. These are calibration anchors. The model will pattern-match against them.
+> Use repurpose-all on the attached article. Draft a short LinkedIn post and a newsletter. Use the author profile in this checkout.
 
-Do NOT paste your full posts — just the cadence-bearing fragments. The shape, not the substance.
-
-### Step 3 — Edit `shared/pet-peeves.md`
-
-The defaults here (em-dashes, rule-of-three, marketing hype) are good universal bans for AI-flavored prose. Add your own personal pet peeves. Remove anything you DO want to use.
-
-Update the regex sweep at the bottom to match. The skills run that regex against every draft before delivering.
-
-### Step 4 — Adjust `shared/topic-modes.md`
-
-If you write about different topics than the default (security / agents / leadership / cost-infra), rename and re-bucket the modes. Each mode has triggers, a voice register, structural defaults, and example posts.
-
-### Step 5 — Tune `shared/platform-styles.md`
-
-Voice stays the same across platforms; *style* shifts by audience. Edit the profile table to match where you publish — set technical depth, headline aggressiveness, and density per platform for your audience mix, and rewrite the per-platform notes. Keep the axis scales and precedence rules; the skills depend on that structure.
-
-### Step 6 — Update each SKILL.md description and the README
-
-The frontmatter `description:` in each `skills/<name>/SKILL.md` still mentions "Anuj's voice." Change to yours. Same for this README (or fork it and rewrite).
-
-### Step 7 — Update `github-page-write` for your own site
-
-This skill is hardcoded to fetch templates from `asadani/asadani.github.io` (a hand-rolled HTML site with two themes). If your blog is different:
-
-- **Jekyll/Hugo/MkDocs etc.:** rewrite this skill's SKILL.md to output your site's preferred format (Markdown with frontmatter, typically). Drop the live-fetch step.
-- **Your own hand-rolled site:** change the `gh api repos/asadani/asadani.github.io/...` calls to point at your repo and your template paths.
-- **No blog:** delete this skill entirely.
-
-### Step 8 — Reinstall
-
-If you cloned and ran `install.sh`, just restart your Claude Code session. The skills are symlinked, so edits to `shared/` and `skills/*/` propagate immediately.
-
-If you forked and want to publish your version, push to your own GitHub.
+Check that the two drafts reflect your voice and contain the same facts. Add a generator only if you routinely need to set up multiple profiles.
 
 ## Plugin manifest
 

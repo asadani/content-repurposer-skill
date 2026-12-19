@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A Claude Code plugin (`content-repurposer`) — not a buildable software project. The "code" is markdown skill files plus one shell install script. Most real work happens in `shared/*.md`, not in code.
+A set of Codex and Claude Code skills (also a Claude Code plugin named `content-repurposer`) — not a buildable software project. The "code" is markdown skill files plus one shell install script. Most real work happens in `shared/*.md`, not in code.
 
 User-facing docs live in `README.md` (start there for usage, install, and the "Make This Yours" fork guide). This file covers things future Claude instances need to know that aren't in the README.
 
@@ -12,6 +12,7 @@ User-facing docs live in `README.md` (start there for usage, install, and the "M
 
 ```bash
 ./install.sh                 # symlink the 7 skills into ~/.claude/skills/
+./install.sh --codex        # symlink the 7 skills into ~/.agents/skills/
 ./install.sh /custom/path    # override install target
 ```
 
@@ -48,17 +49,17 @@ Treat these five as the unit of truth. Voice changes go here, not into individua
 3. Have the skill reference shared files as `shared/voice-rules.md` (NOT absolute, NOT `../../shared/...`). Load all five shared files, including `shared/platform-styles.md`, and apply the skill's platform row.
 4. Add a Step "Save and deliver" that writes to `./drafts/<YYYY-MM-DD>-<topic-slug>/<name>.<ext>`. Re-runs suffix with `-v2`, `-v3`. `drafts/` is gitignored.
 5. Add a row to the table in `README.md`'s "What you get" section.
-6. Add the skill name to the array in `install.sh` and to the `skills` list in `.claude-plugin/plugin.json`.
+6. Add the skill name to the array in `install.sh`. Claude Code discovers plugin skills from the root `skills/` directory.
 7. Bump `version` in `.claude-plugin/plugin.json` (semver — new skill = minor bump).
 8. If applicable, update `skills/repurpose-all/SKILL.md` so the orchestrator includes the new format.
 
 ## Output convention (all skills)
 
-Every skill saves to `./drafts/<YYYY-MM-DD>-<topic-slug>/<format>.<ext>` **and** prints in chat. The `<format>` matches the skill name's first segment (`linkedin`, `twitter`, etc.). The orchestrator (`repurpose-all`) puts every selected format into one shared directory. Don't auto-post, auto-commit, or auto-send anything — drafts go to disk for the user to review and copy manually.
+By default, skills save in the current workspace under `./drafts/<YYYY-MM-DD>-<topic-slug>/`. The orchestrator links the selected drafts in chat. The `<format>` matches the skill name's first segment (`linkedin`, `twitter`, etc.). The orchestrator (`repurpose-all`) puts every selected format into one shared directory. Don't auto-post, auto-commit, or auto-send anything — drafts go to disk for the user to review and copy manually.
 
 ## `github-page-write` runtime fetch
 
-This skill fetches HTML templates and the design system from `asadani/asadani.github.io` live via `gh api` at invocation time (not bundled in this repo). If forking the plugin for a different blog, rewrite this skill to either point at a different repo or to emit Markdown with frontmatter for Jekyll/Hugo/etc. — see the "Make This Yours" → "Step 7" section in README.md.
+This skill reads the article template and site guidance from the local `asadani/asadani.github.io` checkout, with a `gh api` fallback. If forking the plugin for a different blog, rewrite this skill to either point at a different repo or to emit Markdown with frontmatter for Jekyll/Hugo/etc. — see the "Make This Yours" → "Step 7" section in README.md.
 
 ## Voice profile is example data, not prescription
 

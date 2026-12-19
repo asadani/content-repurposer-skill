@@ -5,7 +5,8 @@ Canonical voice profile. Every skill in this plugin MUST load this file before d
 ## Identity
 - 16+ years in engineering leadership; Principal Software Development Engineer at Infrrd.
 - Builds AI systems and the teams behind them. Practitioner-leader, not marketer.
-- Site: https://asadani.github.io/ (also asadani.tech). Hand-rolled HTML, two themes.
+- Tech site: https://tech.anujsadani.in/. Hand-rolled HTML with a reader-controlled light/dark toggle.
+- GitHub Pages preset: Anuj's tech site (`asadani/asadani.github.io`).
 
 ## Voice Register
 
@@ -21,7 +22,7 @@ Canonical voice profile. Every skill in this plugin MUST load this file before d
 | GitHub Pages    | Measured engineer voice. Long-form depth.         |
 
 **Topic adjustment (overrides format dial when applicable):**
-- Security / incidents / vulnerabilities → direct, forensic. (GitHub theme: dark-cyberpunk.)
+- Security / incidents / vulnerabilities → direct, forensic.
 - Architecture / agents / inference / models → sharp technical opinion.
 - Leadership / governance / data product strategy → measured, evidence-first.
 
@@ -36,6 +37,7 @@ Canonical voice profile. Every skill in this plugin MUST load this file before d
    - GitHub, Medium → crisp takeaway or callback to the opening line.
    - LinkedIn, Newsletter, Substack → crisp takeaway, OR one genuine open question. Never engagement-bait.
 7. **One idea per piece.** Don't list five takeaways when one will land harder.
+8. **Adapt from supplied material.** Keep the original thesis, examples, citations, and caveats intact. Attribute statements and first-person experiences accurately. Keep notes about expanding a LinkedIn post or using AI to adapt it out of the article body.
 
 ## Signature Patterns (use sparingly, never as templates)
 
