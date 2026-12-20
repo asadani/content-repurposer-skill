@@ -49,10 +49,10 @@ for skill in "${SKILLS[@]}"; do
     echo "already linked: ${dst}"
     continue
   fi
-  ln -sn "${src}" "${dst}"
+  cp -R "${src}" "${dst}"
   echo "linked  ${dst} -> ${src}"
 done
 
 echo
-echo "Done. Start a fresh agent session if the skills do not appear."
+echo "Done. The skills are installed as editable copies. Run this again after pulling updates."
 echo "Then invoke any of: ${SKILLS[*]}"

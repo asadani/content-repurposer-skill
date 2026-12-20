@@ -18,17 +18,9 @@ User-facing docs live in `README.md` (start there for usage, install, and the "M
 
 No tests, no lint, no build. After editing any skill or shared file, **restart your Claude Code session** to pick up new SKILL.md frontmatter or descriptions. Edits to file *bodies* (which Claude reads at invocation time) propagate immediately because the skills are symlinked.
 
-## Architecture: the one non-obvious thing
+## Shared profile
 
-`shared/` is a real directory at the repo root. Each skill directory contains a `shared` symlink pointing at `../../shared`, committed to git as a symlink (`120000` mode). This lets every `SKILL.md` reference shared files with single-level relative paths (`shared/voice-rules.md`) regardless of:
-- where the user clones the repo
-- whether `~/.claude/skills/<skill-name>` is itself a symlink
-
-When adding any new skill, **you must create this symlink** or path resolution breaks:
-
-```bash
-ln -sfn ../../shared skills/<new-skill>/shared
-```
+The profile source lives in `skills/repurpose-all/shared/` so installers that copy each skill separately include it. The repo's top-level `shared/` and the six format skills' `shared/` symlinks keep the same checkout paths. Copied format skills also resolve the profile from `../repurpose-all/shared/`.
 
 `shared/` holds the five files every skill loads on every invocation:
 
@@ -46,7 +38,7 @@ Treat these five as the unit of truth. Voice changes go here, not into individua
 
 1. Create `skills/<name>/SKILL.md` with frontmatter `---\nname: <name>\ndescription: <one-line>\n---`.
 2. Create the shared symlink: `ln -sfn ../../shared skills/<name>/shared`.
-3. Have the skill reference shared files as `shared/voice-rules.md` (NOT absolute, NOT `../../shared/...`). Load all five shared files, including `shared/platform-styles.md`, and apply the skill's platform row.
+3. Reference `shared/voice-rules.md` with the `../repurpose-all/shared/` fallback for copied installs. Load all five shared files, including `shared/platform-styles.md`, and apply the skill's platform row.
 4. Add a Step "Save and deliver" that writes to `./drafts/<YYYY-MM-DD>-<topic-slug>/<name>.<ext>`. Re-runs suffix with `-v2`, `-v3`. `drafts/` is gitignored.
 5. Add a row to the table in `README.md`'s "What you get" section.
 6. Add the skill name to the array in `install.sh`. Claude Code discovers plugin skills from the root `skills/` directory.

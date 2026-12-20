@@ -9,6 +9,8 @@ Draft a long-form article using the author's voice profile and the destination s
 
 ## Step 1 — Load context (mandatory, in this order)
 
+Resolve references from this SKILL.md. For `shared/` files, use the local `shared/` link when available, or read the same files under `../repurpose-all/shared/` in a copied installation. If neither location is present, install the complete bundle from the repository.
+
 Read these files. Do not skip.
 
 1. `shared/voice-rules.md`

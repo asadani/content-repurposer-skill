@@ -9,6 +9,8 @@ Draft a Medium article in the author’s voice. Medium is a **measured engineer*
 
 ## Step 1 — Load context (mandatory)
 
+Resolve references from this SKILL.md. For `shared/` files, use the local `shared/` link when available, or read the same files under `../repurpose-all/shared/` in a copied installation. If neither location is present, install the complete bundle from the repository.
+
 Read these files:
 
 1. `shared/voice-rules.md`

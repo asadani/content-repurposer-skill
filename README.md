@@ -62,6 +62,14 @@ cd content-repurposer-skill
 
 The installer links the seven skills to this checkout so both agents can share one copy. Run either command or both. Pass a path to use a custom target, such as `./install.sh /custom/skills/dir`. Start a fresh session if the skills do not appear.
 
+You can also install the complete bundle into a project with the skills CLI:
+
+```bash
+npx skills add asadani/content-repurposer-skill --skill '*'
+```
+
+Use the clone-and-link installer above when you want to edit and reuse one profile across projects.
+
 ## Use
 
 In Codex, open `/skills` or type `$` and search for `repurpose-all`. Codex may display it as `content-repurposer:repurpose-all`. In Claude Code, use `/repurpose-all` for the linked skill or `/content-repurposer:repurpose-all` for the plugin skill.
@@ -226,7 +234,7 @@ flowchart LR
 
 Each skill's `SKILL.md` is short and points at these shared files. Tweak the shared files and every skill picks up the change immediately — no per-skill duplication.
 
-The `shared/` directory is symlinked into each skill folder (`skills/<name>/shared/`) so SKILL.md can reference it with single-level relative paths — portable across forks and install locations.
+The shared files live in [`skills/repurpose-all/shared/`](skills/repurpose-all/shared/). The checkout exposes the same files at `shared/` and through links in the format skills. Copied installs use the files in the installed `repurpose-all` skill.
 
 ## Make This Yours
 
@@ -234,15 +242,15 @@ This repository includes Anuj's profile as a worked example. Personalize a fork 
 
 | Edit | What goes there |
 |---|---|
-| [`shared/voice-rules.md`](shared/voice-rules.md) | Your audience, tone, editorial rules, and optional blog destination. Start with the [blank profile](examples/voice-rules.md). |
-| [`shared/voice-samples.md`](shared/voice-samples.md) | A few openings and closings you wrote. Use excerpts that show your cadence. |
-| [`shared/pet-peeves.md`](shared/pet-peeves.md) | The phrases and patterns you avoid. Update the regex checks to reflect those preferences. |
-| [`shared/topic-modes.md`](shared/topic-modes.md) | How your tone or structure changes by subject. Edit any references to those mode names in the format guides when renaming them. |
-| [`shared/platform-styles.md`](shared/platform-styles.md) | How much background, technical detail, and structure your audience expects on each platform. Keep the platform keys and scales. |
+| [`shared/voice-rules.md`](skills/repurpose-all/shared/voice-rules.md) | Your audience, tone, editorial rules, and optional blog destination. Start with the [blank profile](examples/voice-rules.md). |
+| [`shared/voice-samples.md`](skills/repurpose-all/shared/voice-samples.md) | A few openings and closings you wrote. Use excerpts that show your cadence. |
+| [`shared/pet-peeves.md`](skills/repurpose-all/shared/pet-peeves.md) | The phrases and patterns you avoid. Update the regex checks to reflect those preferences. |
+| [`shared/topic-modes.md`](skills/repurpose-all/shared/topic-modes.md) | How your tone or structure changes by subject. Edit any references to those mode names in the format guides when renaming them. |
+| [`shared/platform-styles.md`](skills/repurpose-all/shared/platform-styles.md) | How much background, technical detail, and structure your audience expects on each platform. Keep the platform keys and scales. |
 
 For a static blog, specify the site and its HTML template or local article guidelines in your profile or request. The standalone blog skill saves Markdown when a template is unavailable.
 
-Keep the skill folder names, matching `name` fields, shared links, and relative paths between skills together. The clone-and-link installer preserves those paths, which `repurpose-all` uses to load individual format guides. Keep drafting and publishing separate so authors can review their work before posting.
+Keep the skill folder names, matching `name` fields, and relative paths between skills together. When installing through a directory CLI, select all seven skills so the format guides and shared voice files are available. Keep drafting and publishing separate so authors can review their work before posting.
 
 Install from your fork or clone and try a source you already know:
 
